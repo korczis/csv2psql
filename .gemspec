@@ -20,7 +20,7 @@ Gem::Specification.new do |s|
   s.license = 'MIT'
   s.require_paths = ['lib']
 
-  s.files = `git ls-files`.split("\n")
+  s.files = `git ls-files -- . ':!site' ':!test/production' ':!.github'`.split("\n")
   s.executables = `git ls-files -- bin/*`.split("\n").map { |f| File.basename(f) }
 
   s.add_dependency 'gli', '~> 2.13', '>= 2.13.2'

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://korczis.github.io/csv2psql/</loc></url>
+  <url><loc>https://korczis.github.io/csv2psql/commands/</loc></url>
+  <url><loc>https://korczis.github.io/csv2psql/commands/analyze.html</loc></url>
+  <url><loc>https://korczis.github.io/csv2psql/commands/convert.html</loc></url>
+  <url><loc>https://korczis.github.io/csv2psql/commands/schema.html</loc></url>
+  <url><loc>https://korczis.github.io/csv2psql/commands/version.html</loc></url>
+</urlset>

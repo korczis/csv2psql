@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d4ed8">
+<script>
+  // Flowbite's dark-mode rule, before the first paint: the remembered choice, else the system's.
+  if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+  } else {
+    document.documentElement.classList.remove('dark');
+  }
+</script>
+<link rel="stylesheet" href="assets/site.css">
+<title>csv2psql: Tool for converting CSV into SQL statements</title>
+<meta name="description" content="Tool for converting CSV into SQL statements, version 0.0.19: analyze, convert, schema, version, with the value types it recognises.">
+<!-- site-kit:begin -->
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://korczis.github.io/csv2psql/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="csv2psql">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="csv2psql: Tool for converting CSV into SQL statements">
+  <meta property="og:description" content="Tool for converting CSV into SQL statements, version 0.0.19: analyze, convert, schema, version, with the value types it recognises.">
+  <meta property="og:url" content="https://korczis.github.io/csv2psql/">
+  <meta property="og:image" content="https://korczis.github.io/csv2psql/og/index.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="csv2psql: Tool for converting CSV into SQL statements, csv2psql">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="csv2psql: Tool for converting CSV into SQL statements">
+  <meta name="twitter:description" content="Tool for converting CSV into SQL statements, version 0.0.19: analyze, convert, schema, version, with the value types it recognises.">
+  <meta name="twitter:image" content="https://korczis.github.io/csv2psql/og/index.png">
+  <meta name="twitter:image:alt" content="csv2psql: Tool for converting CSV into SQL statements, csv2psql">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://korczis.github.io/csv2psql/#website","url":"https://korczis.github.io/csv2psql/","name":"csv2psql","description":"A Ruby command line that turns CSV files into PostgreSQL statements, analyses their columns and guesses a schema; every command and option on its own page.","inLanguage":"en"}]}</script>
+<!-- site-kit:end -->
+</head>
+<body class="bg-neutral-primary text-body antialiased">
+<a href="#main" class="sr-only z-50 rounded-base bg-brand font-medium text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:px-4 focus:py-3">Skip to the content</a>
+<header>
+  <nav class="fixed start-0 top-0 z-40 w-full border-b border-default bg-neutral-primary/90 backdrop-blur-md" aria-label="Main">
+    <div class="mx-auto flex max-w-screen-xl flex-wrap items-center justify-between gap-x-6 px-4 py-2 lg:px-6">
+      <a href="./" class="flex min-h-11 items-center gap-2.5 rounded-base focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-medium">
+        <span class="flex h-9 w-9 items-center justify-center rounded-base bg-brand text-lg font-extrabold text-white shadow-xs" aria-hidden="true">C</span>
+        <span class="text-xl font-bold tracking-tight text-heading">csv2psql</span>
+      </a>
+      <div class="flex items-center gap-1 md:order-2">
+        <button id="theme-toggle" type="button" x-data aria-pressed="false" :aria-pressed="String($store.theme.dark)" @click="$store.theme.toggle()" class="inline-flex h-11 w-11 items-center justify-center rounded-base text-body hover:bg-neutral-tertiary hover:text-heading focus:outline-none focus:ring-4 focus:ring-neutral-tertiary">
+  <span class="sr-only">Dark mode</span>
+  <svg class="h-5 w-5 dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+  </svg>
+  <svg class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+    <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+  </svg>
+</button>
+        <a href="https://github.com/korczis/csv2psql" class="hidden min-h-11 items-center gap-2 rounded-base bg-brand px-4 text-base font-medium text-white shadow-xs hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium sm:inline-flex">Source on GitHub</a>
+        <button data-collapse-toggle="site-menu" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-base text-body hover:bg-neutral-tertiary hover:text-heading focus:outline-none focus:ring-4 focus:ring-neutral-tertiary md:hidden" aria-controls="site-menu" aria-expanded="false">
+          <span class="sr-only">Open the main menu</span>
+          <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/>
+          </svg>
+        </button>
+      </div>
+      <div id="site-menu" class="hidden w-full md:order-1 md:flex md:w-auto md:flex-1 md:items-center">
+        <ul class="flex flex-col gap-1 border-t border-default py-3 md:flex-row md:items-center md:gap-6 md:border-0 md:py-0">
+          <li><a href="commands/"  class="flex min-h-11 items-center rounded-base px-3 py-2 text-base font-medium text-heading hover:bg-neutral-tertiary aria-[current=page]:text-fg-brand md:px-0 md:hover:bg-transparent md:hover:text-fg-brand">Commands</a></li>
+<li><a href="#options"  class="flex min-h-11 items-center rounded-base px-3 py-2 text-base font-medium text-heading hover:bg-neutral-tertiary aria-[current=page]:text-fg-brand md:px-0 md:hover:bg-transparent md:hover:text-fg-brand">Options</a></li>
+<li><a href="#types"  class="flex min-h-11 items-center rounded-base px-3 py-2 text-base font-medium text-heading hover:bg-neutral-tertiary aria-[current=page]:text-fg-brand md:px-0 md:hover:bg-transparent md:hover:text-fg-brand">Types</a></li>
+<li><a href="#example"  class="flex min-h-11 items-center rounded-base px-3 py-2 text-base font-medium text-heading hover:bg-neutral-tertiary aria-[current=page]:text-fg-brand md:px-0 md:hover:bg-transparent md:hover:text-fg-brand">Example</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main" class="pt-16">
+  <section class="mx-auto max-w-screen-xl px-4 py-10 lg:px-6 lg:py-14">
+    <p class="mb-4"><span class="inline-flex items-center rounded-base border border-default bg-neutral-secondary-medium px-2.5 py-1 text-sm font-medium text-heading">Version 0.0.19</span></p>
+    <h1 class="mb-4 max-w-3xl text-4xl font-extrabold tracking-tight text-heading md:text-5xl">csv2psql</h1>
+    <p class="mb-6 max-w-3xl text-lg text-body">Tool for converting CSV files to PSQL statements. CSV to SQL conversion tool with user friendly CLI.</p>
+    <pre tabindex="0" class="overflow-x-auto rounded-base border border-default bg-neutral-secondary-soft p-4 text-sm text-heading mb-6"><code>gem install csv2psql</code></pre>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <a class="inline-flex min-h-11 items-center justify-center rounded-base bg-brand px-5 text-base font-medium text-white shadow-xs hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" href="commands/">Every command</a>
+      <a class="inline-flex min-h-11 items-center justify-center rounded-base border border-default-medium bg-neutral-secondary-medium px-5 text-base font-medium text-heading shadow-xs hover:bg-neutral-tertiary-medium focus:outline-none focus:ring-4 focus:ring-neutral-tertiary" href="#example">See an example</a>
+    </div>
+  </section>
+  <section id="commands" class="mx-auto max-w-screen-xl px-4 py-10 lg:px-6 lg:py-14" aria-labelledby="commands-title">
+    <h2 id="commands-title" class="mb-4 text-3xl font-extrabold tracking-tight text-heading">Commands</h2>
+    <p class="mb-6 max-w-3xl text-lg text-body">Each command has its own page with its synopsis and options.</p>
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <li class="flex h-full flex-col rounded-base border border-default bg-neutral-primary-soft p-6 shadow-xs">
+          <h3 class="mb-2 font-mono text-xl font-bold tracking-tight text-heading">analyze</h3>
+          <p class="mb-4 flex-1 text-body">Analyze csv file</p>
+          <a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline" href="commands/analyze.html">csv2psql analyze: 1 options</a>
+        </li>
+        <li class="flex h-full flex-col rounded-base border border-default bg-neutral-primary-soft p-6 shadow-xs">
+          <h3 class="mb-2 font-mono text-xl font-bold tracking-tight text-heading">convert</h3>
+          <p class="mb-4 flex-1 text-body">Convert csv file</p>
+          <a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline" href="commands/convert.html">csv2psql convert: 5 options</a>
+        </li>
+        <li class="flex h-full flex-col rounded-base border border-default bg-neutral-primary-soft p-6 shadow-xs">
+          <h3 class="mb-2 font-mono text-xl font-bold tracking-tight text-heading">schema</h3>
+          <p class="mb-4 flex-1 text-body">Generate schema for file</p>
+          <a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline" href="commands/schema.html">csv2psql schema: 1 options</a>
+        </li>
+        <li class="flex h-full flex-col rounded-base border border-default bg-neutral-primary-soft p-6 shadow-xs">
+          <h3 class="mb-2 font-mono text-xl font-bold tracking-tight text-heading">version</h3>
+          <p class="mb-4 flex-1 text-body">Print version info</p>
+          <a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline" href="commands/version.html">csv2psql version: 0 options</a>
+        </li>
+    </ul>
+  </section>
+  <section id="options" class="mx-auto max-w-screen-xl px-4 py-10 lg:px-6 lg:py-14" aria-labelledby="options-title">
+    <h2 id="options-title" class="mb-4 text-3xl font-extrabold tracking-tight text-heading">Global options</h2>
+    <p class="mb-6 max-w-3xl text-lg text-body">Given before the command, for every command: <code>csv2psql [global options] command [command options] [arguments...]</code></p>
+    <div class="overflow-x-auto rounded-base border border-default bg-neutral-primary-soft shadow-xs" tabindex="0" role="region" aria-label="Global options">
+      <table class="w-full text-left text-base text-body">
+        <caption class="sr-only">Global options</caption>
+        <thead class="border-b border-default bg-neutral-secondary-soft text-sm font-medium text-heading"><tr><th scope="col" class="px-4 py-3 align-top">Option</th><th scope="col" class="px-4 py-3 align-top">What it does</th></tr></thead>
+        <tbody>
+          <tr class="border-b border-default">
+            <td class="px-4 py-3 align-top whitespace-nowrap font-mono text-sm text-heading">-h, --[no-]header</td>
+            <td class="px-4 py-3 align-top">Header row included</td>
+          </tr>
+          <tr class="border-b border-default">
+            <td class="px-4 py-3 align-top whitespace-nowrap font-mono text-sm text-heading">-d, --delimiter=arg</td>
+            <td class="px-4 py-3 align-top">Column delimiter</td>
+          </tr>
+          <tr class="border-b border-default">
+            <td class="px-4 py-3 align-top whitespace-nowrap font-mono text-sm text-heading">-l, --limit=arg</td>
+            <td class="px-4 py-3 align-top">How many rows process</td>
+          </tr>
+          <tr class="border-b border-default">
+            <td class="px-4 py-3 align-top whitespace-nowrap font-mono text-sm text-heading">-q, --quote=arg</td>
+            <td class="px-4 py-3 align-top">Quoting character</td>
+          </tr>
+          <tr class="border-b border-default">
+            <td class="px-4 py-3 align-top whitespace-nowrap font-mono text-sm text-heading">-s, --separator=arg</td>
+            <td class="px-4 py-3 align-top">Line separator</td>
+          </tr>
+          <tr class="border-b border-default">
+            <td class="px-4 py-3 align-top whitespace-nowrap font-mono text-sm text-heading">--skip=arg</td>
+            <td class="px-4 py-3 align-top">How many rows skip</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="types" class="mx-auto max-w-screen-xl px-4 py-10 lg:px-6 lg:py-14" aria-labelledby="types-title">
+    <h2 id="types-title" class="mb-4 text-3xl font-extrabold tracking-tight text-heading">Value types</h2>
+    <p class="mb-6 max-w-3xl text-lg text-body">The analyzer counts, per column, the values that match each of these 11 types; <code>schema</code> picks a column's type from those counts.</p>
+    <ul class="flex flex-wrap gap-x-6">
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline font-mono" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/analyzer/types/bigint.rb">bigint</a></li>
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline font-mono" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/analyzer/types/boolean.rb">boolean</a></li>
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline font-mono" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/analyzer/types/character.rb">character</a></li>
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline font-mono" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/analyzer/types/cidr.rb">cidr</a></li>
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline font-mono" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/analyzer/types/date.rb">date</a></li>
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline font-mono" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/analyzer/types/decimal.rb">decimal</a></li>
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline font-mono" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/analyzer/types/macaddr.rb">macaddr</a></li>
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline font-mono" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/analyzer/types/null.rb">null</a></li>
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline font-mono" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/analyzer/types/string.rb">text</a></li>
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline font-mono" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/analyzer/types/time.rb">time</a></li>
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline font-mono" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/analyzer/types/uuid.rb">uuid</a></li>
+    </ul>
+  </section>
+  <section id="templates" class="mx-auto max-w-screen-xl px-4 py-10 lg:px-6 lg:py-14" aria-labelledby="templates-title">
+    <h2 id="templates-title" class="mb-4 text-3xl font-extrabold tracking-tight text-heading">SQL templates</h2>
+    <p class="mb-6 max-w-3xl text-lg text-body">The statements <code>convert</code> writes come from these ERB templates.</p>
+    <ul class="flex flex-wrap gap-x-6">
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/templates/create_table.sql.erb">create table</a></li>
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/templates/drop_table.sql.erb">drop table</a></li>
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/templates/header.sql.erb">header</a></li>
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/templates/schema.sql.erb">schema</a></li>
+        <li><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline" href="https://github.com/korczis/csv2psql/blob/master/lib/csv2psql/templates/truncate_table.sql.erb">truncate table</a></li>
+    </ul>
+  </section>
+  <section id="example" class="mx-auto max-w-screen-xl px-4 py-10 lg:px-6 lg:py-14" aria-labelledby="example-title">
+    <h2 id="example-title" class="mb-4 text-3xl font-extrabold tracking-tight text-heading">Example</h2>
+    <p class="mb-6 max-w-3xl text-lg text-body">The repository's <a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline" href="https://github.com/korczis/csv2psql/blob/master/data/sample.csv">data/sample.csv</a>, converted with <code>csv2psql convert data/sample.csv</code>; the README shows the SQL it writes.</p>
+    <pre tabindex="0" class="overflow-x-auto rounded-base border border-default bg-neutral-secondary-soft p-4 text-sm text-heading"><code>id,Firstname,Lastname,Address.Street,Address.City,Address.Details.Note
+12345,Joe,Doe,&quot;#2140 Taylor Street, 94133&quot;,San Francisco,Pool available
+45678,Jack,Plumber,&quot;#111 Sutter St, 94104&quot;,San Francisco,Korean Deli near to main entrance</code></pre>
+  </section>
+</main>
+<footer class="border-t border-default bg-neutral-secondary-soft">
+  <div class="mx-auto max-w-screen-xl px-4 py-12 lg:px-6 lg:py-16">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-3">
+      <div class="max-w-sm">
+        <a href="./" class="inline-flex min-h-11 items-center gap-2.5">
+          <span class="flex h-9 w-9 items-center justify-center rounded-base bg-brand text-lg font-extrabold text-white" aria-hidden="true">C</span>
+          <span class="text-xl font-bold tracking-tight text-heading">csv2psql</span>
+        </a>
+        <p class="mt-4 text-base leading-7 text-body">Tool for converting CSV into SQL statements: 4 commands, 11 value types recognised, 5 SQL templates. Version 0.0.19.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-2">
+        <div>
+  <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-heading">Site</h2>
+  <ul class="space-y-1 text-body">
+    <li><a href="commands/" class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand hover:underline">Commands</a></li>
+<li><a href="#options" class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand hover:underline">Global options</a></li>
+<li><a href="sitemap.xml" class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand hover:underline">Sitemap</a></li>
+<li><a href="llms.txt" class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand hover:underline">llms.txt</a></li>
+  </ul>
+</div>
+<div>
+  <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-heading">Project</h2>
+  <ul class="space-y-1 text-body">
+    <li><a href="https://github.com/korczis/csv2psql" class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand hover:underline">Source</a></li>
+<li><a href="https://github.com/korczis/csv2psql#readme" class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand hover:underline">README</a></li>
+<li><a href="https://github.com/korczis/csv2psql/issues" class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand hover:underline">Issues</a></li>
+<li><a href="https://rubygems.org/gems/csv2psql" class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand hover:underline">RubyGems</a></li>
+  </ul>
+</div>
+<div>
+  <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-heading">Commands</h2>
+  <ul class="space-y-1 text-body">
+    <li><a href="commands/analyze.html" class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand hover:underline">analyze</a></li>
+<li><a href="commands/convert.html" class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand hover:underline">convert</a></li>
+<li><a href="commands/schema.html" class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand hover:underline">schema</a></li>
+<li><a href="commands/version.html" class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand hover:underline">version</a></li>
+  </ul>
+</div>
+      </div>
+    </div>
+    <hr class="my-8 border-default">
+    <div class="flex flex-col gap-4 text-base text-body sm:flex-row sm:items-center sm:justify-between">
+      <p>MIT licence. Built from <a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline" href="https://github.com/korczis/csv2psql/commit/9e3bb5a410bb9a1f695082f5073d9bc2e25e89bd">9e3bb5a</a>.</p>
+      <p></p>
+    </div>
+  </div>
+</footer>
+<script defer src="assets/flowbite.min.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

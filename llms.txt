@@ -1,0 +1,23 @@
+# csv2psql
+
+> A Ruby command line that turns CSV files into PostgreSQL statements, analyses their columns and guesses a schema; every command and option on its own page.
+
+Every page is composed by pages/compose.mjs from the gem's own sources: the version, the global options in lib/csv2psql/cli/shared.rb, each command in lib/csv2psql/cli/cmd/, the value types in lib/csv2psql/analyzer/types/ and the SQL templates. The README carries the full examples: https://github.com/korczis/csv2psql#readme
+
+## Pages
+
+- [csv2psql](https://korczis.github.io/csv2psql/): Tool for converting CSV into SQL statements, version 0.0.19: analyze, convert, schema, version, with the value types it recognises.
+
+## Commands
+
+- [Commands of csv2psql](https://korczis.github.io/csv2psql/commands/): Every command of csv2psql 0.0.19, with what it does: analyze (Analyze csv file), convert (Convert csv file), schema (Generate schema for file), version (Print version…
+- [csv2psql analyze: Analyze csv file](https://korczis.github.io/csv2psql/commands/analyze.html): Analyze csv file with csv2psql 0.0.19: the synopsis and -f, --format=arg.
+- [csv2psql convert: Convert csv file](https://korczis.github.io/csv2psql/commands/convert.html): Convert csv file with csv2psql 0.0.19: the synopsis and -t, --table=arg, --[no-]transaction, --[no-]create-table, --[no-]drop-table, --[no-]truncate-table.
+- [csv2psql schema: Generate schema for file](https://korczis.github.io/csv2psql/commands/schema.html): Generate schema for file with csv2psql 0.0.19: the synopsis and -f, --format=arg.
+- [csv2psql version: Print version info](https://korczis.github.io/csv2psql/commands/version.html): Print version info with csv2psql 0.0.19: the synopsis and no options of its own.
+
+## Optional
+
+- [Sitemap](https://korczis.github.io/csv2psql/sitemap.xml)
+
+Derived by site-kit from every page's title and description.

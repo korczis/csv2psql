@@ -163,9 +163,9 @@ function shell(m, { root, title, description, current, main, commit }) {
     current: current === key ? 'aria-current="page"' : '' });
   const nav = each('nav-item', [
     item(`${root}commands/`, 'Commands', 'commands'),
-    item(`${root}#options`, 'Options', ''),
-    item(`${root}#types`, 'Types', ''),
-    item(`${root}#example`, 'Example', ''),
+    item(`${root}#options`, 'Options', 'options'),
+    item(`${root}#types`, 'Types', 'types'),
+    item(`${root}#example`, 'Example', 'example'),
   ]);
   const link = (href, text) => ({ href, text: esc(text) });
   const footer = fill('footer', {
@@ -266,7 +266,7 @@ export function landing(m, commit) {
     <pre class="${C.code}"><code>${esc(m.sample)}</code></pre>
   </section>`;
   return shell(m, {
-    root: '', commit, current: '', main,
+    root: '', commit, current: null, main,
     title: `${NAME}: ${m.gem.summary}`,
     description: `${m.gem.summary}, version ${m.gem.version}: ` +
       `${m.commands.map((c) => c.name).join(', ')}, with the value types it recognises.`,

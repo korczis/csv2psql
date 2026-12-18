@@ -92,7 +92,9 @@ test('the pages show every fact of the model, escaped, with every partial filled
   assert.equal((home.match(/<h1\b/g) ?? []).length, 1);
   assert.match(home, /Version 9\.9\.9/);
   assert.match(home, /Header &lt;row&gt;/);
-  assert.match(home, /1,"&lt;x&gt;"/);
+  assert.match(home, /1,&quot;&lt;x&gt;&quot;/);
+  // On the landing no menu item is the current page; on a command page, Commands is.
+  assert.doesNotMatch(home, /aria-current="page"/);
   assert.match(home, /href="commands\/a\.html">csv2psql a: 1 options<\/a>/);
   assert.match(home, new RegExp(`href="${REPO}/blob/master/lib/csv2psql/analyzer/types/t\\.rb"`));
   assert.match(home, /2 commands, 1 value types recognised, 1 SQL templates/);

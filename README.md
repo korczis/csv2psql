@@ -18,10 +18,24 @@ See **[examples](https://gist.github.com/korczis/2f7f54c7bd53554f44df)**
 [![Code Climate](https://codeclimate.com/github/korczis/csv2psql/badges/gpa.svg)](https://codeclimate.com/github/korczis/csv2psql)
 [![Coverage Status](https://coveralls.io/repos/korczis/csv2psql/badge.png?branch=master)](https://coveralls.io/r/korczis/csv2psql?branch=master)
 
-The project page in `site/` is live at https://korczis.github.io/csv2psql/. Every push to `master`
-publishes it (`.github/workflows/pages.yml`, with `revision.txt` naming the commit served), and the
-**Verify production** job then walks every page it links to in Chromium
-(`test/production/site.mjs`): each must answer 200 with no console error or failed request.
+The project site is live at https://korczis.github.io/csv2psql/: the gem, its global options,
+value types and SQL templates on the landing, and a page per command. It is built in `pages/`
+(`sh pages/build.sh` after `npm ci` there):
+
+- `pages/compose.mjs` composes every page from the site-kit partials (Flowbite 4 navbar, footer,
+  breadcrumb, theme toggle on Alpine) and derives every fact from the gem: the version from
+  `lib/csv2psql/version.rb`, the summary from `.gemspec`, the global options from
+  `lib/csv2psql/cli/shared.rb`, each command and its options from `lib/csv2psql/cli/cmd/`, the
+  value types from `lib/csv2psql/analyzer/types/`, the templates and `data/sample.csv`.
+- The site-kit SEO step (`pages/site-kit/seo.mjs`) adds the canonical URL, OpenGraph and Twitter
+  tags with a card, JSON-LD with breadcrumbs, `sitemap.xml`, `robots.txt`, `llms.txt` and
+  `404.html`; the gate (`pages/site-kit/links.mjs`) refuses a broken link, fragment or SEO file.
+- Every pull request runs the unit tests (100 % of lines), the build and the Playwright suite
+  (`pages/e2e/`: 320, 390 and 1280 px, light and dark, axe WCAG 2.2 AA). A push to `master`
+  publishes that tested build (`.github/workflows/pages.yml`, with `revision.txt` naming the
+  commit served), and the **Verify production** job then walks every page it links to in
+  Chromium (`test/production/site.mjs`): each must answer 200 with no console error or failed
+  request.
 
 ## Features
 

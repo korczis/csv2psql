@@ -1,0 +1,16 @@
+{
+  "site": "https://korczis.github.io/csv2psql/",
+  "name": "csv2psql",
+  "description": "A Ruby command line that turns CSV files into PostgreSQL statements, analyses their columns and guesses a schema; every command and option on its own page.",
+  "lang": "en",
+  "locale": "en_US",
+  "types": [
+    { "match": "commands/index.html", "type": "CollectionPage" },
+    { "match": "commands/**", "type": "TechArticle" }
+  ],
+  "og": { "format": "auto", "dir": "og", "accent": "#1d4ed8" },
+  "notFound": { "stylesheet": "assets/site.css" },
+  "llms": {
+    "intro": "Every page is composed by pages/compose.mjs from the gem's own sources: the version, the global options in lib/csv2psql/cli/shared.rb, each command in lib/csv2psql/cli/cmd/, the value types in lib/csv2psql/analyzer/types/ and the SQL templates. The README carries the full examples: https://github.com/korczis/csv2psql#readme"
+  }
+}

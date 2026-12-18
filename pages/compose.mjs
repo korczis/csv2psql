@@ -146,7 +146,8 @@ function optionsTable(options, caption) {
             <td class="${C.cell} whitespace-nowrap font-mono text-sm text-heading">${esc(usage(o))}</td>
             <td class="${C.cell}">${esc(o.desc)}</td>
           </tr>`).join('\n          ');
-  return `<div class="overflow-x-auto rounded-base border border-default bg-neutral-primary-soft shadow-xs">
+  // A region that scrolls is focusable, so a keyboard can scroll it too (WCAG 2.1.1).
+  return `<div class="overflow-x-auto rounded-base border border-default bg-neutral-primary-soft shadow-xs" tabindex="0" role="region" aria-label="${esc(caption)}">
       <table class="${C.table}">
         <caption class="sr-only">${esc(caption)}</caption>
         <thead class="${C.thead}"><tr><th scope="col" class="${C.cell}">Option</th><th scope="col" class="${C.cell}">What it does</th></tr></thead>
@@ -228,7 +229,7 @@ export function landing(m, commit) {
     <p class="mb-4"><span class="${C.badge}">Version ${esc(m.gem.version)}</span></p>
     <h1 class="${C.h1}">${NAME}</h1>
     <p class="${C.lead}">${esc(m.gem.program)}. ${esc(m.gem.description)}.</p>
-    <pre class="${C.code} mb-6"><code>gem install csv2psql</code></pre>
+    <pre tabindex="0" class="${C.code} mb-6"><code>gem install csv2psql</code></pre>
     <div class="flex flex-col gap-3 sm:flex-row">
       <a class="${C.primary}" href="commands/">Every command</a>
       <a class="${C.secondary}" href="#example">See an example</a>
@@ -263,7 +264,7 @@ export function landing(m, commit) {
   <section id="example" class="${C.section}" aria-labelledby="example-title">
     <h2 id="example-title" class="${C.h2}">Example</h2>
     <p class="${C.lead}">The repository's <a class="${C.link}" href="${src('data/sample.csv')}">data/sample.csv</a>, converted with <code>csv2psql convert data/sample.csv</code>; the README shows the SQL it writes.</p>
-    <pre class="${C.code}"><code>${esc(m.sample)}</code></pre>
+    <pre tabindex="0" class="${C.code}"><code>${esc(m.sample)}</code></pre>
   </section>`;
   return shell(m, {
     root: '', commit, current: null, main,
@@ -299,14 +300,15 @@ export function commandsPage(m, commit) {
 /** One command's page. */
 export function commandPage(m, c, commit) {
   const crumb = fill('breadcrumb', { home: '../', home_text: NAME,
-    items: fill('breadcrumb-item', { href: './', text: 'Commands' }), current: esc(c.name) });
+    items: fill('breadcrumb-item', { href: './', text: 'Commands' }),
+    current: `csv2psql ${esc(c.name)}` });
   const options = c.options.length ? optionsTable(c.options, `Options of ${c.name}`)
     : '<p class="text-body">This command takes no options of its own.</p>';
   const main = `  <section class="${C.section}">
     ${crumb}
     <h1 class="${C.h1} font-mono">csv2psql ${esc(c.name)}</h1>
     <p class="${C.lead}">${esc(c.desc)}.</p>
-    <pre class="${C.code} mb-8"><code>csv2psql [global options] ${esc(c.name)} [command options] [arguments...]</code></pre>
+    <pre tabindex="0" class="${C.code} mb-8"><code>csv2psql [global options] ${esc(c.name)} [command options] [arguments...]</code></pre>
     <h2 class="${C.h2}">Options</h2>
     ${options}
     <p class="mt-6 text-body">Every <a class="${C.link}" href="../#options">global option</a> applies too. Defined in <a class="${C.link}" href="${src(`${LIB}/cli/cmd/${c.file}`)}">${LIB}/cli/cmd/${esc(c.file)}</a>.</p>
